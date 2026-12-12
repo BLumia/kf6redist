@@ -1,5 +1,5 @@
 param(
-    [string]$kfver = "v6.32.0"
+    [string]$kfver = "v6.33.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,7 +8,7 @@ $ProgressPreference = "SilentlyContinue"
 . "$PSScriptRoot\buildutils.ps1"
 
 #region Configuration
-$plasmaver = "v6.8.2"
+$plasmaver = "v6.8.4"
 #endregion
 
 #region Initialize build Env and VSDev Shell

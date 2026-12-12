@@ -9,11 +9,11 @@ on:
       qt_ver:
         description: 'Qt Version to use'
         required: false
-        default: '6.12.0'
+        default: '6.12.1'
       kf_ver:
         description: 'KF Version to use'
         required: true
-        default: 'v6.32.0'
+        default: 'v6.33.0'
 
 jobs:
   build:
@@ -34,8 +34,8 @@ jobs:
             qt_arch: clang_64
 
     env:
-      QT_VER: ${{ inputs.qt_ver || '6.12.0' }}
-      KF_VER: ${{ inputs.kf_ver || 'v6.32.0' }}
+      QT_VER: ${{ inputs.qt_ver || '6.12.1' }}
+      KF_VER: ${{ inputs.kf_ver || 'v6.33.0' }}
       AQT_ARCH: ${{ matrix.qt_arch }}
 
     steps:
