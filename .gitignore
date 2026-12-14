@@ -16,3 +16,8 @@ kf6redist-*/
 
 # local script
 env.local.ps1
+
+# Conda channel/artifacts
+conda/channel/
+conda/.pkgs/
+conda/.conda-build-cache/

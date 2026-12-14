@@ -1,0 +1,56 @@
+{% set version = "6.33.0" %}
+package:
+  name: kf6-kxmlgui
+  version: {{ version }}
+
+source:
+  url: https://download.kde.org/stable/frameworks/6.33/kxmlgui-6.33.0.tar.xz
+  sha256: c0aaf2b8d5438a628ad061dba3aa637f1144bf1d8aa65e051c4d8f2da9100ff4
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+    - gettext
+    - python
+    - patchelf
+    - sysroot_linux-64 2.28      # [linux64]
+    - sysroot_linux-aarch64 2.28 # [aarch64]
+  host:
+    - qt6-main 6.12.1
+    - kf6-extra-cmake-modules
+    - kf6-kglobalaccel
+    - kf6-kcoreaddons
+    - kf6-kitemviews
+    - kf6-kconfig
+    - kf6-kconfigwidgets
+    - kf6-kguiaddons
+    - kf6-ki18n
+    - kf6-kiconthemes
+    - kf6-kwidgetsaddons
+  run:
+    - qt6-main 6.12.1
+    - kf6-kglobalaccel
+    - kf6-kcoreaddons
+    - kf6-kitemviews
+    - kf6-kconfig
+    - kf6-kconfigwidgets
+    - kf6-kguiaddons
+    - kf6-ki18n
+    - kf6-kiconthemes
+    - kf6-kwidgetsaddons
+
+test:
+  commands:
+    - test -e $PREFIX/lib/libKF6XmlGui.so.6
+
+about:
+  home: https://kde.org/products/frameworks/
+  license: LGPL-2.0-or-later
+  summary: KDE Frameworks 6.33 module kxmlgui

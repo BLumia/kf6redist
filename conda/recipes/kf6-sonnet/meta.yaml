@@ -1,0 +1,40 @@
+{% set version = "6.33.0" %}
+package:
+  name: kf6-sonnet
+  version: {{ version }}
+
+source:
+  url: https://download.kde.org/stable/frameworks/6.33/sonnet-6.33.0.tar.xz
+  sha256: d854349eda3b4197406f6c3619ba5d2dc5140eb56bc3ff0b40ab957d6ec0f015
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+    - python
+    - patchelf
+    - sysroot_linux-64 2.28      # [linux64]
+    - sysroot_linux-aarch64 2.28 # [aarch64]
+    - hunspell
+  host:
+    - qt6-main 6.12.1
+    - kf6-extra-cmake-modules
+    - hunspell
+  run:
+    - qt6-main 6.12.1
+    - hunspell
+
+test:
+  commands:
+    - test -e $PREFIX/lib/libKF6SonnetCore.so.6
+
+about:
+  home: https://kde.org/products/frameworks/
+  license: LGPL-2.0-or-later
+  summary: KDE Frameworks 6.33 module sonnet

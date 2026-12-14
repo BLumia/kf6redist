@@ -1,0 +1,48 @@
+{% set version = "6.33.0" %}
+package:
+  name: kf6-kiconthemes
+  version: {{ version }}
+
+source:
+  url: https://download.kde.org/stable/frameworks/6.33/kiconthemes-6.33.0.tar.xz
+  sha256: 02a08e602b9107030af9343a7e9d55e977d977e10952cde8ec6767ff44126484
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+    - gettext
+    - python
+    - patchelf
+    - sysroot_linux-64 2.28      # [linux64]
+    - sysroot_linux-aarch64 2.28 # [aarch64]
+  host:
+    - qt6-main 6.12.1
+    - kf6-extra-cmake-modules
+    - kf6-karchive
+    - kf6-ki18n
+    - kf6-kwidgetsaddons
+    - kf6-kcolorscheme
+    - kf6-breeze-icons
+  run:
+    - qt6-main 6.12.1
+    - kf6-karchive
+    - kf6-ki18n
+    - kf6-kwidgetsaddons
+    - kf6-kcolorscheme
+    - kf6-breeze-icons
+
+test:
+  commands:
+    - test -e $PREFIX/lib/libKF6IconThemes.so.6
+
+about:
+  home: https://kde.org/products/frameworks/
+  license: LGPL-2.0-or-later
+  summary: KDE Frameworks 6.33 module kiconthemes

@@ -1,0 +1,95 @@
+name: KF6 conda packages
+
+on:
+  push:
+    branches:
+      - master
+      - conda
+    paths:
+      - 'conda/**'
+      - '.github/workflows/kf6-conda.yml'
+  pull_request:
+    paths:
+      - 'conda/**'
+      - '.github/workflows/kf6-conda.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }} conda packages
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-64
+          - runner: ubuntu-24.04-arm
+            platform: linux-aarch64
+    concurrency:
+      group: kf6-conda-${{ github.workflow }}-${{ matrix.platform }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      CONDA_FORGE: https://conda.anaconda.org/conda-forge
+      KF6_CONDA_PURGE: '1'
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo apt-get clean
+          df -h /
+
+      - name: Set up Miniforge
+        uses: conda-incubator/setup-miniconda@v4
+        with:
+          miniforge-version: latest
+          python-version: '3.11'
+          channels: conda-forge
+          channel-priority: strict
+          conda-remove-defaults: true
+          activate-environment: base
+          auto-activate: true
+
+      - name: Install conda-build
+        run: conda install -y conda-build conda-index
+
+      - name: Build packages
+        run: ./conda/build-all.sh
+
+      - name: Verify channel
+        run: |
+          conda index conda/channel
+          python conda/verify-channel.py --platform ${{ matrix.platform }}
+          (cd conda/channel/${{ matrix.platform }} && sha256sum ./*.conda > ../SHA256SUMS-${{ matrix.platform }})
+
+      - name: Write job summary
+        run: |
+          {
+            echo "## KF6 ${{ matrix.platform }} conda packages"
+            echo
+            echo "| Package | Size |"
+            echo "|---|---:|"
+            for f in conda/channel/${{ matrix.platform }}/*.conda; do
+              printf '| `%s` | %s |\n' "$(basename "$f")" "$(du -h "$f" | cut -f1)"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload conda channel
+        uses: actions/upload-artifact@v7
+        with:
+          name: kf6-conda-${{ matrix.platform }}
+          path: conda/channel/
+          if-no-files-found: error
+          retention-days: 90

@@ -101,3 +101,22 @@ Make sure you include the following files *before* bundle your application with 
 - `your.app/Contents/PlugIns/styles/` provides `Breeze` style
 
 After that, use `macdeployqt` to deploy and sign your app (e.g. `macdeployqt ./path/to/your.app -codesign="-"` for local development).
+
+### Linux conda packages
+
+While it's possible to reuse the same build scripts as Windows and macOS builds for Linux, we choose to use conda to build the Linux packages so targeting older glibc could be easier.
+
+Linux `.conda` packages for KF6 and Breeze live in
+[`conda/`](conda/). See [`conda/README.md`](conda/README.md).
+
+The conda recipes:
+
+- fetch KF6 sources directly from `download.kde.org` (no `sources/` tree);
+- use one recipe per upstream module;
+- include `kf6-kimageformats`;
+- pin `qt6-main` to a given version of Qt, `c_stdlib_version: 2.28` and the 2.28
+  `sysroot_linux-64` / `sysroot_linux-aarch64`;
+- build a local channel with `conda/build-all.sh`;
+- build and publish `linux-64` and `linux-aarch64` artifacts with
+  [`.github/workflows/kf6-conda.yml`](.github/workflows/kf6-conda.yml).
+

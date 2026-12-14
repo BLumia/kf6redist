@@ -1,0 +1,38 @@
+{% set version = "6.33.0" %}
+package:
+  name: kf6-syntax-highlighting
+  version: {{ version }}
+
+source:
+  url: https://download.kde.org/stable/frameworks/6.33/syntax-highlighting-6.33.0.tar.xz
+  sha256: 1bfcf28c6a6b9db5258dca807f0ba927cfc87701ca5df40c307196822ba6e4de
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+    - perl
+    - python
+    - patchelf
+    - sysroot_linux-64 2.28      # [linux64]
+    - sysroot_linux-aarch64 2.28 # [aarch64]
+  host:
+    - qt6-main 6.12.1
+    - kf6-extra-cmake-modules
+  run:
+    - qt6-main 6.12.1
+
+test:
+  commands:
+    - test -e $PREFIX/lib/libKF6SyntaxHighlighting.so.6
+
+about:
+  home: https://kde.org/products/frameworks/
+  license: LGPL-2.0-or-later
+  summary: KDE Frameworks 6.33 module syntax-highlighting

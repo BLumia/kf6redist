@@ -1,0 +1,36 @@
+{% set version = "6.33.0" %}
+package:
+  name: kf6-extra-cmake-modules
+  version: {{ version }}
+
+source:
+  url: https://download.kde.org/stable/frameworks/6.33/extra-cmake-modules-6.33.0.tar.xz
+  sha256: fac715dbed88a9faa8ca0c43d7c2fc83d748707a5038178c472ed469cef6fd12
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - ninja
+    - pkg-config
+    - python
+    - patchelf
+    - sysroot_linux-64 2.28      # [linux64]
+    - sysroot_linux-aarch64 2.28 # [aarch64]
+  host:
+    - qt6-main 6.12.1
+  run:
+    - qt6-main 6.12.1
+
+test:
+  commands:
+    - test -e $PREFIX/share/ECM/cmake/ECMConfig.cmake
+
+about:
+  home: https://kde.org/products/frameworks/
+  license: LGPL-2.0-or-later
+  summary: KDE Frameworks 6.33 module extra-cmake-modules
