@@ -38,6 +38,7 @@ jobs:
       run:
         shell: bash -el {0}
     env:
+      QT_VER: '6.12.1'
       CONDA_FORGE: https://conda.anaconda.org/conda-forge
       KF6_CONDA_PURGE: '1'
 
@@ -89,7 +90,7 @@ jobs:
       - name: Upload conda channel
         uses: actions/upload-artifact@v7
         with:
-          name: kf6-conda-${{ matrix.platform }}
+          name: ${{ matrix.platform }}-qt${{ env.QT_VER }}
           path: conda/channel/
           if-no-files-found: error
           retention-days: 90
